@@ -1,0 +1,32 @@
+{
+  "video": "base.mp4",
+  "transcricao": "cortado.json",
+  "saida": "legendado.mp4",
+  "fontes": {
+    "leve": "~/Library/Fonts/Inter-Light.ttf",
+    "negrito": "~/Library/Fonts/Inter-Bold.ttf",
+    "preco": "~/Library/Fonts/Inter-ExtraBold.ttf",
+    "serifa": "~/Library/Fonts/PlayfairDisplay-Italic.ttf",
+    "gancho": "~/Library/Fonts/Inter-Black.ttf"
+  },
+  "degrade": ["#E83A8C", "#FF8056"],
+  "gancho": {
+    "linhas": ["A MARCA VAI TE DAR", "UM *PRESENTE", "NESTE MÊS"],
+    "fim": 2.6,
+    "topo": 0.115,
+    "largura": 0.9,
+    "cor": "#5C1834",
+    "mascara": "mascara_gancho.mp4"
+  },
+  "cartoes": [
+    {"inicio": 2.8, "linhas": [["leve", "em todos os pedidos"], ["negrito", "do site"]]},
+    {"inicio": 5.1, "linhas": [["leve", "com até"], ["preco", "30% OFF"]]},
+    {"inicio": 7.4, "linhas": [["leve", "e frete grátis"], ["serifa", "acima de"], ["preco", "R$ 199", 8.9]]}
+  ],
+  "cta": {
+    "inicio": 10.2,
+    "linhas": [["leve", "garanta o seu"], ["serifa", "presente"]],
+    "botao": "LINK NA BIO"
+  },
+  "legenda": {"base_y": 1330, "largura": 500}
+}

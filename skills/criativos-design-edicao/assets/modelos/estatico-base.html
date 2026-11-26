@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  Modelo de peça estática. Substitua textos, cores, fontes e fotografia.
+  Formatos: stories 1080×1920 (margem de 80 px; texto entre y 270 e 1500), feed 1080×1350 (margem de 90 px)
+  e quadrado 1200×1200 (margem de 100 px). Ajuste as variáveis --w, --h e --m em :root; nos stories, o logotipo fica em top: 270px.
+  Renderize com scripts/shot.sh e meça com scripts/medir.py. A classe .m identifica imagens que devem respeitar a margem.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  /* Fontes sempre locais, na pasta fonts/ do projeto */
+  /* @font-face{font-family:Titulo;src:url(fonts/Titulo-Bold.ttf);font-weight:700} */
+  :root{
+    --w:1080px; --h:1350px; --m:90px;          /* formato e margem */
+    --fundo:#0B0A0B; --texto:#FFFFFF; --destaque:#C8102E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:var(--w);height:var(--h);overflow:hidden}
+  body{position:relative;background:var(--fundo);color:var(--texto);font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .foto{position:absolute;inset:0;background:url(foto.jpg) 50% 20%/cover no-repeat}
+  /* degradê ascendente: garante a leitura do texto sobre a fotografia */
+  .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 68%,var(--fundo) 88%)}
+  .logo{position:absolute;top:var(--m);left:50%;transform:translateX(-50%);width:180px}
+  .bloco{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);display:flex;flex-direction:column;align-items:center;text-align:center}
+  /* título em bloco: .fit ocupa a largura da coluna e o script ajusta o corpo */
+  .fit{width:100%;white-space:nowrap;line-height:.86;letter-spacing:-.04em}
+  .fit span{display:inline-block}
+  .t1{font-weight:700}.t2{font-weight:300}
+  .oferta{margin-top:26px;background:var(--destaque);padding:10px 26px 12px;font-size:42px;white-space:nowrap}
+  .oferta b{font-weight:700}
+  .cupom{margin-top:12px;background:#fff;color:#111;padding:10px 26px 12px;font-size:40px;white-space:nowrap}
+  .cta{margin-top:22px;display:inline-flex;align-items:center;gap:18px;height:92px;padding:0 48px;border:2px solid #fff;font-size:34px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .cta svg{width:40px;height:18px}
+</style>
+</head>
+<body>
+  <div class="foto"></div>
+  <div class="grad"></div>
+  <img class="logo" src="logo-branco.png" alt="">
+  <div class="bloco">
+    <div class="fit t1"><span>Black Friday</span></div>
+    <div class="fit t2" style="margin-top:10px"><span>toda a loja</span></div>
+    <div class="oferta">até <b>50% OFF</b></div>
+    <div class="cupom">use o cupom <b>CUPOM10</b></div>
+    <span class="cta">Compre agora <svg viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 10h41M32 1.5 41 10l-9 8.5"/></svg></span>
+  </div>
+<script>
+  // ajusta o corpo de cada .fit à largura exata da coluna
+  document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(e => {
+    const s = e.firstElementChild; s.style.fontSize = '100px';
+    s.style.fontSize = (99 * e.clientWidth / s.getBoundingClientRect().width) + 'px';
+  }));
+</script>
+</body>
+</html>
